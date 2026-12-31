@@ -1,13 +1,81 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Delete your Green Bites account · Green Bites</title><style>*{box-sizing:border-box}body{margin:0;background:#fffaef;color:#093c2a;font:1.08rem/1.62 system-ui,sans-serif}main,nav,footer{max-width:46rem;margin:auto;padding:1.3rem}header{background:#093c2a;color:#fffaef}nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}strong,h1,h2{font-family:Georgia,serif;line-height:1.1}strong{font-size:1.7rem}strong span{color:#c6ee60}h1{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:-.04em;margin-bottom:1rem}h2{font-size:1.62rem;margin:2rem 0 .65rem}p{margin:.55rem 0}a{color:#11633a;text-underline-offset:.18em;overflow-wrap:anywhere}nav a{color:#c6ee60}aside{padding:1.3rem;border-radius:1rem;background:#e5eed7;margin:1.4rem 0}small,footer{color:#486451;font-size:.95rem}footer{border-top:1px solid #d9e0cf;padding-bottom:3rem}li{padding:.35rem 0}.action{display:inline-block;background:#093c2a;color:white;font-weight:650;padding:.75rem 1.15rem;border-radius:2rem;text-decoration:none;margin-top:.7rem}a:focus-visible{outline:3px solid #b76b13;outline-offset:4px}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-cGOmoPg+gHAM6wi6dh8T5EsWhCJSO4YAOI1f+Rhcq8Q='; connect-src https://jbfmxvhrcdtwjtpjxtgt.supabase.co; base-uri 'none'; form-action 'none'"><title>Delete your Green Bites account · Green Bites</title><style>*{box-sizing:border-box}body{margin:0;background:#fffaef;color:#093c2a;font:1.08rem/1.62 system-ui,sans-serif}main,nav,footer{max-width:46rem;margin:auto;padding:1.3rem}header{background:#093c2a;color:#fffaef}nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}strong,h1,h2{font-family:Georgia,serif;line-height:1.1}strong{font-size:1.7rem}strong span{color:#c6ee60}h1{font-size:clamp(2.2rem,7vw,3.6rem);letter-spacing:-.04em;margin-bottom:1rem}h2{font-size:1.62rem;margin:2rem 0 .65rem}p{margin:.55rem 0}a{color:#11633a;text-underline-offset:.18em;overflow-wrap:anywhere}nav a{color:#c6ee60}aside{padding:1.3rem;border-radius:1rem;background:#e5eed7;margin:1.4rem 0}small,footer{color:#486451;font-size:.95rem}footer{border-top:1px solid #d9e0cf;padding-bottom:3rem}li{padding:.35rem 0}.action{display:inline-block;background:#093c2a;color:white;font-weight:650;padding:.75rem 1.15rem;border-radius:2rem;text-decoration:none;margin-top:.7rem}a:focus-visible{outline:3px solid #b76b13;outline-offset:4px}button{min-height:48px;font:inherit;padding:.6rem 1.1rem;border:0;border-radius:2rem;cursor:pointer}button:disabled{opacity:.48;cursor:default}#remove{background:#942d23}#who{overflow-wrap:anywhere}input{width:1.2rem;height:1.2rem;accent-color:#093c2a}label{display:block;padding:.75rem 0}button:focus-visible{outline:3px solid #d08a21;outline-offset:4px}</style></head><body>
 <header><nav><strong>Green <span>Bites</span></strong><a href="privacy.html">Privacy policy</a></nav></header>
-<main><h1>Delete your Green Bites account</h1><small>Updated December 30, 2026</small>
-
-<p>You can request account and data deletion without installing the app or signing back in.</p>
-<aside><ol><li>Email <a href="mailto:sivatejamv@gmail.com">sivatejamv@gmail.com</a> from the Google address you use for Green Bites.</li><li>Use the subject “Delete my Green Bites account” and confirm that you want your account and associated data deleted.</li><li>We verify ownership before processing your request. If you lost access to that address or are a parent or guardian, contact us for help.</li></ol>
-<a class="action" href="mailto:sivatejamv@gmail.com?subject=Delete%20my%20Green%20Bites%20account&amp;body=Please%20delete%20my%20Green%20Bites%20account%20and%20associated%20data.">Open email request</a></aside>
-<p>Never send passwords, verification codes, identity documents or payment details. Opening the link prepares a message. You still need to send it.</p>
+<main><h1>Delete your Green Bites account</h1><small>Updated December 30, 2026</small><p>Sign in with the Google account you use for Green Bites. You’ll see the account address before you confirm. Signing in alone does not delete anything.</p>
+<aside>
+<button class="action" id="start">Continue with Google</button>
+<div id="review" hidden>
+<p>Signed in as <b id="who"></b></p>
+<p>This permanently removes your Green Bites sign-in, ratings, saved trip lists, points, referral links and submission history. Published menu facts and restaurant locations stay available without your account attached.</p>
+<label><input id="confirm" type="checkbox" autocomplete="off"> I understand this cannot be undone.</label>
+<div><button class="action" id="remove" disabled>Permanently delete account</button> <button id="cancel">Cancel</button></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<noscript>Enable JavaScript for self-service deletion or contact support below.</noscript>
+</aside>
+<p>Choose your existing sign-in address. Google sign-in with an unused address can create a new account. If you cannot sign in or are helping a child, <a href="mailto:sivatejamv@gmail.com?subject=Green%20Bites%20account%20deletion">contact support</a>. Never send passwords or verification codes.</p>
 <h2>Stop Diner Plus renewal</h2><p>Account deletion does not cancel Google Play billing. To stop future charges, open <a href="https://play.google.com/store/account/subscriptions?sku=gb_diner_plus_monthly&amp;package=com.greenbites.mobile">Google Play subscriptions</a>, choose Diner Plus and cancel. You can request account deletion whether or not you have a subscription.</p>
 <h2>What we delete and when</h2>
-<p>Within 30 days after verifying your request, we delete your Green Bites account and associated personal data. This includes profile details, identifiable contributions, ratings, points history, referral links, saved trip lists, purchase-related activity and account-linked subscription records we control. We retain only anonymous menu facts that cannot be linked to you and records that law requires us to keep, for the required period.</p>
+<p>Within 30 days after verifying your request, we delete your Green Bites account and associated personal data. This includes profile details, identifiable contributions, ratings, points history, referral links, saved trip lists, purchase-related activity and account-linked subscription records we control. Self-service deletion removes your Green Bites account and history immediately after confirmation. We temporarily keep a restricted account identifier to finish service-provider cleanup within 30 days. We keep restaurant locations and published menu facts without contributor links, and legally required records only for the required period.</p>
 <p>Deletion does not remove your Google account, photos in your gallery or data held independently by Google. Clear Green Bites app storage on each device to remove local favorites and unsent scans. This discards any unsent changes.</p></main>
-<footer>Green Bites · Support and privacy · <a href="mailto:sivatejamv@gmail.com">sivatejamv@gmail.com</a></footer></body></html>
+<footer>Green Bites · Support and privacy · <a href="mailto:sivatejamv@gmail.com">sivatejamv@gmail.com</a></footer><script>'use strict';
+(() => {
+ const api="https://jbfmxvhrcdtwjtpjxtgt.supabase.co", key="sb_publishable_I5YQXCUSDUmkrL3cHo4Iaw_611KhzxR";
+ const by=id=>document.getElementById(id);
+ const start=by('start'), panel=by('review'), status=by('status'), confirm=by('confirm'), remove=by('remove');
+ const storageKey='green-bites-delete-verifier';
+ let session=null, timer, busy=false;
+ const encode=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+ function reset(note) {
+   clearTimeout(timer); session=null; panel.hidden=true; confirm.checked=false;
+   remove.disabled=true; by('who').textContent=''; status.textContent=note;
+   start.hidden=false; start.disabled=false; busy=false;
+ }
+ function error() {reset('Could not verify your session. Please sign in again in the same browser.');}
+ start.onclick=async()=>{
+   start.disabled=true;
+   try {
+     const verifier=encode(crypto.getRandomValues(new Uint8Array(48)));
+     const challenge=encode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+     sessionStorage.setItem(storageKey,verifier);
+     const url=new URL(api+'/auth/v1/authorize');
+     url.search=new URLSearchParams({provider:'google',redirect_to:'https://vstm26.github.io/green-bites/delete.html',code_challenge:challenge,code_challenge_method:'s256',prompt:'select_account'}).toString();
+     location.assign(url.href);
+   } catch {error();}
+ };
+ async function authenticate(){
+   const args=new URLSearchParams(location.search),code=args.get('code');
+   if(location.search||location.hash)history.replaceState(null,'',location.pathname);
+   if(!code){if(args.has('error'))error();return;}
+   start.disabled=true;status.textContent='Verifying your Google sign-in…';
+   const verifier=sessionStorage.getItem(storageKey);sessionStorage.removeItem(storageKey);
+   if(!verifier)throw Error();
+   const response=await fetch(api+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({auth_code:code,code_verifier:verifier}),cache:'no-store'});
+   if(!response.ok)throw Error();
+   const data=await response.json();
+   if(!data.user?.id||!data.user.email||!data.access_token)throw Error();
+   session={id:data.user.id,token:data.access_token};
+   by('who').textContent=data.user.email;panel.hidden=false;start.hidden=true;status.textContent='';
+   timer=setTimeout(()=>reset('Your verification expired. Sign in again to continue.'),9*60000);
+ }
+ confirm.onchange=()=>{remove.disabled=busy||!session||!confirm.checked;};
+ by('cancel').onclick=()=>{if(!busy)reset('Cancelled. Your account is unchanged.');};
+ remove.onclick=async()=>{
+   if(busy||!session||!confirm.checked)return;
+   busy=true;remove.disabled=true;confirm.disabled=true;by('cancel').disabled=true;
+   clearTimeout(timer);status.textContent='Deleting your Green Bites account…';
+   try {
+     const res=await fetch(api+'/rest/v1/rpc/gb_delete_my_account',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+session.token,'Content-Type':'application/json'},body:JSON.stringify({confirmation:'DELETE '+session.id}),cache:'no-store'});
+     const data=await res.json();
+     if(res.ok&&data===true){
+       reset('Your Green Bites account was deleted. Clear app storage on your devices. If you subscribe to Diner Plus, cancel it in Google Play.');start.hidden=true;return;
+     }
+     if(data?.message==='Owner protected'){reset('The owner account is protected from self-deletion.');return;}
+     if(data?.message==='Fresh login required'){error();return;}
+     throw Error();
+   }catch{reset('Deletion could not be confirmed. Check with support before signing in again.');}
+   finally{confirm.disabled=false;by('cancel').disabled=false;}
+ };
+ window.addEventListener('pagehide',()=>reset(''));
+ authenticate().catch(error);
+})();
+</script></body></html>
